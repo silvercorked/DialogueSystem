@@ -1,0 +1,4 @@
+Linear(entryNode)("speaker A", "text") ->
+Linear(secondNode)("speaker B", "other text") ->
+Linear(thirdNode)("speaker A", "mo\(r\)e "
+	"t\"e\"xt")

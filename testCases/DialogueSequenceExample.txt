@@ -1,0 +1,18 @@
+Linear(entryNode)("speaker A", "text") ->
+Linear(secondNode)("speaker B", "other text") ->
+Prompt(infoSection)("NPC", "What do you want to know?") -> {
+	Linear(infoSectionQuestion1)("Player",
+		"How much will it be worth?") ->
+	Linear(infoSectionResponse1)("NPC", "$100") ->
+	Jump(infoSectionQuestion1Jump)(infoSection),
+	Linear(infoSectionQuestion2)("Player", "When \
+		does it start?") ->
+	Linear(infoSectionResponse2)("NPC", "8am") ->
+	Jump(infoSection),
+	Linear(infoSectionQuestionEnd)("Player",
+		"I know enough. \"a quote in \(dialogue "
+		"text\" with some\) punctuation!") ->
+	Linear(infoSectionResponseEnd)("NPC", "Alright, let's go.") ->
+	Jump(outOfInfoSection)
+},
+Linear(outOfInfoSection)("Player", "Sounds good!")
